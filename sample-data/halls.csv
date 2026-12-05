@@ -1,0 +1,5 @@
+hallId,benches,seatsPerBench,available
+HALL-A,12,2,true
+HALL-B,12,2,true
+HALL-C,12,2,true
+HALL-D,12,2,true

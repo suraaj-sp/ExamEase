@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ExamEase | Upload data</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+    <script src="/common.js" defer></script>
+    <script src="/upload.js" defer></script>
+</head>
+<body data-admin-page="true">
+<header class="site-header">
+    <div class="navbar">
+        <a class="brand" href="/"><span class="brand-mark">E</span>ExamEase</a>
+        <nav class="main-nav" aria-label="Main navigation">
+            <a href="/">Home</a><a href="/upload.html">Upload</a><a href="/allocate.html">Allocate</a>
+            <a href="/invigilation.html">Invigilation</a><a href="/reports.html">Reports</a>
+            <a href="/find-seat.html">Find my seat</a>
+        </nav>
+        <div class="nav-account"><span id="auth-status" aria-live="polite">Checking…</span>
+            <a id="login-link" href="/login.html">Admin login</a>
+            <button id="logout-button" class="secondary" type="button" hidden>Log out</button>
+        </div>
+    </div>
+</header>
+<main class="page-shell">
+    <div class="page-heading">
+        <p class="eyebrow">Admin tools</p>
+        <h1>Upload your data</h1>
+        <p>Upload one CSV at a time. Each upload replaces that type of data and clears seat plans or duties that may no longer be valid. Separate multiple subject codes with semicolons.</p>
+    </div>
+    <p id="upload-message" class="message" aria-live="polite"></p>
+    <section class="upload-grid" aria-label="CSV uploads">
+        <form class="card card-pad upload-card" data-type="students">
+            <h2>Students</h2>
+            <p class="muted">Required columns: USN, name, branch and subject codes.</p>
+            <code class="sample-format">usn,name,branch,subjectCodes<br>CS001,Asha Rao,CSE,CS101;MA101</code>
+            <label for="students-file">Student CSV file</label>
+            <input id="students-file" name="file" type="file" accept=".csv,text/csv" required>
+            <button type="submit">Upload students</button>
+        </form>
+        <form class="card card-pad upload-card" data-type="halls">
+            <h2>Halls</h2>
+            <p class="muted">Benches and seats per bench must both be positive numbers.</p>
+            <code class="sample-format">hallId,benches,seatsPerBench,available<br>HALL-A,12,2,true</code>
+            <label for="halls-file">Hall CSV file</label>
+            <input id="halls-file" name="file" type="file" accept=".csv,text/csv" required>
+            <button type="submit">Upload halls</button>
+        </form>
+        <form class="card card-pad upload-card" data-type="invigilators">
+            <h2>Invigilators</h2>
+            <p class="muted">Subject codes are used to prevent assigning staff to their own subject.</p>
+            <code class="sample-format">id,name,department,subjectCodes<br>INV001,Sam Lee,ADMIN,CS101;EC101</code>
+            <label for="invigilators-file">Invigilator CSV file</label>
+            <input id="invigilators-file" name="file" type="file" accept=".csv,text/csv" required>
+            <button type="submit">Upload invigilators</button>
+        </form>
+        <form class="card card-pad upload-card" data-type="exams">
+            <h2>Exams</h2>
+            <p class="muted">Dates use YYYY-MM-DD. Session names should match across related exams.</p>
+            <code class="sample-format">examId,subjectCode,branch,date,session<br>EX-CSE,CS101,CSE,2026-12-10,Morning</code>
+            <label for="exams-file">Exam CSV file</label>
+            <input id="exams-file" name="file" type="file" accept=".csv,text/csv" required>
+            <button type="submit">Upload exams</button>
+        </form>
+    </section>
+</main>
+<footer class="site-footer">ExamEase · Admin data upload</footer>
+</body>
+</html>

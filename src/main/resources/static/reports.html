@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ExamEase | Reports</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+    <script src="/common.js" defer></script>
+    <script src="/reports.js" defer></script>
+</head>
+<body data-admin-page="true">
+<header class="site-header">
+    <div class="navbar">
+        <a class="brand" href="/"><span class="brand-mark">E</span>ExamEase</a>
+        <nav class="main-nav" aria-label="Main navigation">
+            <a href="/">Home</a><a href="/upload.html">Upload</a><a href="/allocate.html">Allocate</a>
+            <a href="/invigilation.html">Invigilation</a><a href="/reports.html">Reports</a>
+            <a href="/find-seat.html">Find my seat</a>
+        </nav>
+        <div class="nav-account"><span id="auth-status" aria-live="polite">Checking…</span>
+            <a id="login-link" href="/login.html">Admin login</a>
+            <button id="logout-button" class="secondary" type="button" hidden>Log out</button>
+        </div>
+    </div>
+</header>
+<main class="page-shell">
+    <div class="page-heading">
+        <p class="eyebrow">Admin tools</p>
+        <h1>Seating and attendance reports</h1>
+        <p>Review hall layouts or attendance lists, then print a clean black-and-white copy or download CSV.</p>
+    </div>
+    <form id="report-form" class="card toolbar no-print">
+        <div class="field"><label for="report-date">Exam date</label><input id="report-date" type="date" required></div>
+        <div class="field"><label for="report-session">Session</label>
+            <select id="report-session">
+                <option value="Morning">Morning</option>
+                <option value="Afternoon">Afternoon</option>
+                <option value="Evening">Evening</option>
+            </select>
+        </div>
+        <div class="field"><label for="report-hall">Attendance hall</label><select id="report-hall"><option value="">All halls</option></select></div>
+        <button type="submit">Show reports</button>
+    </form>
+    <p id="report-message" class="message no-print" aria-live="polite"></p>
+    <div class="report-actions no-print">
+        <button id="print-button" type="button" class="secondary">Print reports</button>
+        <a id="seating-download" class="button secondary" href="#">Download seating CSV</a>
+        <a id="attendance-download" class="button secondary" href="#">Download attendance CSV</a>
+    </div>
+    <section id="seating-report" aria-labelledby="seating-title">
+        <h2 id="seating-title">Seating chart</h2>
+        <div id="report-charts" class="hall-grid"></div>
+    </section>
+    <section class="report-block card" aria-labelledby="attendance-title">
+        <h2 id="attendance-title">Hall-wise attendance sheet</h2>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Hall</th><th>Bench</th><th>Seat</th><th>USN</th><th>Student</th><th>Branch</th><th>Subject</th></tr></thead>
+                <tbody id="attendance-rows"></tbody>
+            </table>
+        </div>
+    </section>
+</main>
+<footer class="site-footer">ExamEase · Printable reports</footer>
+</body>
+</html>

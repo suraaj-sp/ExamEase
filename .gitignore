@@ -1,0 +1,23 @@
+HELP.md
+target/
+data/
+.env
+.env.*
+!.env.example
+*.log
+*.tmp
+
+### VS Code ###
+.vscode/
+
+### IntelliJ IDEA ###
+.idea/
+*.iml
+
+### Eclipse / STS ###
+.classpath
+.project
+.settings/
+.springBeans
+.sts4-cache/
+.apt_generated/

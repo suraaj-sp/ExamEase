@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ExamEase | Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+    <script src="/common.js" defer></script>
+    <script src="/home.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+    <div class="navbar">
+        <a class="brand" href="/" aria-label="ExamEase home"><span class="brand-mark">E</span>ExamEase</a>
+        <nav class="main-nav" aria-label="Main navigation">
+            <a href="/">Home</a>
+            <a href="/upload.html">Upload</a>
+            <a href="/allocate.html">Allocate</a>
+            <a href="/invigilation.html">Invigilation</a>
+            <a href="/reports.html">Reports</a>
+            <a href="/find-seat.html">Find my seat</a>
+        </nav>
+        <div class="nav-account">
+            <span id="auth-status" aria-live="polite">Checking…</span>
+            <a id="login-link" href="/login.html">Admin login</a>
+            <button id="logout-button" class="secondary" type="button" hidden>Log out</button>
+        </div>
+    </div>
+</header>
+<main class="page-shell">
+    <section class="hero">
+        <div class="hero-copy">
+            <p class="eyebrow">ExamEase</p>
+            <h1>Exam Seating Made Simple</h1>
+            <p>Organize exam halls, seat plans and invigilation duties from one clear dashboard.</p>
+            <a class="button" href="/allocate.html">Allocate Seats</a>
+            <p id="global-message" class="message" aria-live="polite"></p>
+        </div>
+        <div class="hero-illustration" aria-label="Illustration of seats arranged in rows">
+            <div class="demo-benches" aria-hidden="true">
+                <div class="demo-bench"><span>CSE</span><span>ECE</span><span>ME</span></div>
+                <div class="demo-bench"><span>ECE</span><span>ME</span><span>CSE</span></div>
+                <div class="demo-bench"><span>ME</span><span>CSE</span><span>ECE</span></div>
+                <div class="demo-bench"><span>CSE</span><span>ECE</span><span>ME</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section aria-labelledby="summary-heading">
+        <h2 id="summary-heading">Your exam data</h2>
+        <div class="stats-grid">
+            <article class="card stat-card"><strong id="student-count" class="stat-number">—</strong><span class="stat-label">Students</span></article>
+            <article class="card stat-card"><strong id="hall-count" class="stat-number">—</strong><span class="stat-label">Halls</span></article>
+            <article class="card stat-card"><strong id="invigilator-count" class="stat-number">—</strong><span class="stat-label">Invigilators</span></article>
+            <article class="card stat-card"><strong id="exam-count" class="stat-number">—</strong><span class="stat-label">Exams</span></article>
+        </div>
+    </section>
+
+    <section aria-labelledby="steps-heading">
+        <h2 id="steps-heading">Using ExamEase</h2>
+        <div class="steps-grid">
+            <article class="card step-card">
+                <span class="step-number">01</span>
+                <h3>Upload Data</h3>
+                <p>Import student, hall, invigilator and exam lists from CSV files.</p>
+            </article>
+            <article class="card step-card">
+                <span class="step-number">02</span>
+                <h3>Allocate Seats</h3>
+                <p>Arrange students by exam while following the spacing rules.</p>
+            </article>
+            <article class="card step-card">
+                <span class="step-number">03</span>
+                <h3>Print Reports</h3>
+                <p>Review hall seating charts and attendance sheets.</p>
+            </article>
+        </div>
+    </section>
+</main>
+<footer class="site-footer">ExamEase · College exam planning portal</footer>
+</body>
+</html>

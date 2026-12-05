@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ExamEase | Find my seat</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+    <script src="/common.js" defer></script>
+    <script src="/find-seat.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+    <div class="navbar">
+        <a class="brand" href="/"><span class="brand-mark">E</span>ExamEase</a>
+        <nav class="main-nav" aria-label="Main navigation">
+            <a href="/">Home</a><a href="/upload.html">Upload</a><a href="/allocate.html">Allocate</a>
+            <a href="/invigilation.html">Invigilation</a><a href="/reports.html">Reports</a>
+            <a href="/find-seat.html">Find my seat</a>
+        </nav>
+        <div class="nav-account"><span id="auth-status" aria-live="polite">Checking…</span>
+            <a id="login-link" href="/login.html">Admin login</a>
+            <button id="logout-button" class="secondary" type="button" hidden>Log out</button>
+        </div>
+    </div>
+</header>
+<main class="page-shell">
+    <div class="page-heading">
+        <p class="eyebrow">Student lookup</p>
+        <h1>Find my seat</h1>
+        <p>Enter your USN to look up your assigned exam hall, bench and seat.</p>
+    </div>
+    <form id="lookup-form" class="card card-pad login-card">
+        <div class="field">
+            <label for="student-usn">University seat number (USN)</label>
+            <input id="student-usn" name="usn" type="text" autocomplete="off" required>
+        </div>
+        <button class="form-submit" type="submit">Find my seat</button>
+        <p id="lookup-message" class="message" aria-live="polite"></p>
+        <div id="seat-results" class="seat-result"></div>
+    </form>
+</main>
+<footer class="site-footer">ExamEase · Student seat lookup</footer>
+</body>
+</html>
