@@ -6,18 +6,22 @@
     <title>ExamEase | Reports</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/style.css">
-    <script src="/common.js?v=20261205-2" defer></script>
-    <script src="/reports.js" defer></script>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css?v=20261205-6">
+    <script src="/common.js?v=20261205-3" defer></script>
+    <script src="/reports.js?v=20261205-3" defer></script>
 </head>
-<body data-admin-page="true">
+<body class="app-page reports-page" data-admin-page="true">
 <header class="site-header">
     <div class="navbar">
         <a class="brand" href="/"><span class="brand-mark">E</span>ExamEase</a>
-        <nav class="main-nav" aria-label="Main navigation">
+        <button id="nav-toggle" class="nav-toggle" type="button" aria-label="Open navigation"
+                aria-controls="main-navigation" aria-expanded="false">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <nav id="main-navigation" class="main-nav" aria-label="Main navigation">
             <a href="/">Home</a><a href="/upload.html">Upload</a><a href="/allocate.html">Allocate</a>
-            <a href="/invigilation.html">Invigilation</a><a href="/reports.html">Reports</a>
+            <a href="/invigilation.html">Invigilation</a><a href="/reports.html" aria-current="page">Reports</a>
             <a href="/find-seat.html">Find my seat</a>
         </nav>
         <div class="nav-account"><span id="auth-status" aria-live="polite">Checking…</span>
@@ -27,12 +31,12 @@
     </div>
 </header>
 <main class="page-shell">
-    <div class="page-heading">
+    <header class="page-heading page-banner">
         <p class="eyebrow">Admin tools</p>
         <h1>Seating and attendance reports</h1>
         <p>Review hall layouts or attendance lists, then print a clean black-and-white copy or download CSV.</p>
-    </div>
-    <form id="report-form" class="card toolbar no-print">
+    </header>
+    <form id="report-form" class="card toolbar report-toolbar no-print">
         <div class="field"><label for="report-date">Exam date</label><input id="report-date" type="date" required></div>
         <div class="field"><label for="report-session">Session</label>
             <select id="report-session">
@@ -45,21 +49,30 @@
         <button type="submit">Show reports</button>
     </form>
     <p id="report-message" class="message no-print" aria-live="polite"></p>
-    <div class="report-actions no-print">
+    <section class="allocation-summary report-summary" aria-label="Report summary">
+        <article class="card summary-card summary-purple"><span>Seating plans</span><strong id="report-plan-count">—</strong></article>
+        <article class="card summary-card summary-rose"><span>Students in attendance</span><strong id="report-attendance-count">—</strong></article>
+        <article class="card summary-card summary-sky"><span>Halls listed</span><strong id="report-hall-count">—</strong></article>
+    </section>
+    <div class="report-actions report-main-actions no-print">
         <button id="print-button" type="button" class="secondary">Print reports</button>
         <a id="seating-download" class="button secondary" href="#">Download seating CSV</a>
         <a id="attendance-download" class="button secondary" href="#">Download attendance CSV</a>
     </div>
-    <section id="seating-report" aria-labelledby="seating-title">
-        <h2 id="seating-title">Seating chart</h2>
-        <div id="report-charts" class="hall-grid"></div>
+    <section id="seating-report" class="report-block" aria-labelledby="seating-title">
+        <div class="section-title-row"><div><h2 id="seating-title">Seating chart</h2><p class="muted">Bench-by-bench view of the selected exam session.</p></div></div>
+        <div id="report-charts" class="hall-grid">
+            <p class="loading-state">Loading seating report…</p>
+        </div>
     </section>
-    <section class="report-block card" aria-labelledby="attendance-title">
-        <h2 id="attendance-title">Hall-wise attendance sheet</h2>
+    <section class="report-block card table-card" aria-labelledby="attendance-title">
+        <div class="table-heading">
+            <div><h2 id="attendance-title">Hall-wise attendance sheet</h2><p class="muted">Use this list to mark attendance in each hall.</p></div>
+        </div>
         <div class="table-wrap">
             <table>
                 <thead><tr><th>Hall</th><th>Bench</th><th>Seat</th><th>USN</th><th>Student</th><th>Branch</th><th>Subject</th></tr></thead>
-                <tbody id="attendance-rows"></tbody>
+                <tbody id="attendance-rows"><tr><td colspan="7" class="empty-cell">Loading attendance…</td></tr></tbody>
             </table>
         </div>
     </section>

@@ -6,10 +6,42 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     const summaryMessage = document.querySelector("#upload-message");
     document.querySelectorAll(".upload-card").forEach(form => {
+        const fileInput = form.querySelector("input[type='file']");
+        const dropzone = form.querySelector("[data-dropzone]");
+        const fileName = form.querySelector("[data-file-name]");
+
+        function updateFileName() {
+            fileName.textContent = fileInput.files.length > 0
+                ? fileInput.files[0].name
+                : "No file selected";
+        }
+
+        fileInput.addEventListener("change", updateFileName);
+        dropzone.addEventListener("dragover", event => {
+            event.preventDefault();
+            dropzone.classList.add("is-dragover");
+        });
+        dropzone.addEventListener("dragleave", event => {
+            if (!dropzone.contains(event.relatedTarget)) {
+                dropzone.classList.remove("is-dragover");
+            }
+        });
+        dropzone.addEventListener("drop", event => {
+            event.preventDefault();
+            dropzone.classList.remove("is-dragover");
+            const file = event.dataTransfer.files[0];
+            if (!file) {
+                return;
+            }
+            const transfer = new DataTransfer();
+            transfer.items.add(file);
+            fileInput.files = transfer.files;
+            updateFileName();
+        });
+
         form.addEventListener("submit", async event => {
             event.preventDefault();
             const type = form.dataset.type;
-            const fileInput = form.querySelector("input[type='file']");
             const file = fileInput.files[0];
             const button = form.querySelector("button[type='submit']");
             const message = form.querySelector(".upload-status");
@@ -18,6 +50,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                 return;
             }
             button.disabled = true;
+            form.setAttribute("aria-busy", "true");
             try {
                 const csv = await file.text();
                 const result = await window.examEase.request(`/api/admin/upload/${type}`, {
@@ -48,10 +81,12 @@ document.addEventListener("DOMContentLoaded", async () => {
                         "success");
                 }
                 form.reset();
+                updateFileName();
             } catch (error) {
                 window.examEase.showMessage(message, error.message, "error");
             } finally {
                 button.disabled = false;
+                form.removeAttribute("aria-busy");
             }
         });
     });

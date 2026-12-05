@@ -6,23 +6,29 @@
     <title>ExamEase | Dashboard</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/style.css">
-    <script src="/common.js?v=20261205-2" defer></script>
-    <script src="/home.js" defer></script>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css?v=20261205-6">
+    <script src="/common.js?v=20261205-3" defer></script>
+    <script src="/home.js?v=20261205-3" defer></script>
 </head>
-<body>
+<body class="home-page">
 <header class="site-header">
     <div class="navbar">
         <a class="brand" href="/" aria-label="ExamEase home"><span class="brand-mark">E</span>ExamEase</a>
-        <nav class="main-nav" aria-label="Main navigation">
-            <a href="/">Home</a>
+        <nav id="main-navigation" class="main-nav" aria-label="Main navigation">
+            <a href="/" aria-current="page">Home</a>
             <a href="/upload.html">Upload</a>
             <a href="/allocate.html">Allocate</a>
             <a href="/invigilation.html">Invigilation</a>
             <a href="/reports.html">Reports</a>
             <a href="/find-seat.html">Find my seat</a>
         </nav>
+        <button id="nav-toggle" class="nav-toggle" type="button"
+                aria-controls="main-navigation" aria-expanded="false" aria-label="Open navigation">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 7h16M4 12h16M4 17h16"></path>
+            </svg>
+        </button>
         <div class="nav-account">
             <span id="auth-status" aria-live="polite">Checking…</span>
             <a id="login-link" href="/login.html">Admin login</a>
@@ -30,49 +36,101 @@
         </div>
     </div>
 </header>
-<main class="page-shell">
-    <section class="hero">
+<main class="page-shell home-shell">
+    <section class="hero home-hero">
         <div class="hero-copy">
-            <p class="eyebrow">ExamEase</p>
-            <h1>Exam Seating Made Simple</h1>
-            <p>Organize exam halls, seat plans and invigilation duties from one clear dashboard.</p>
-            <a class="button" href="/allocate.html">Allocate Seats</a>
+            <p class="eyebrow">A calmer exam day</p>
+            <h1>Exam Seating<br><span class="heading-accent">Made Simple</span></h1>
+            <p>Plan seating, manage halls and coordinate invigilation in one place.</p>
+            <div class="hero-actions">
+                <a class="button" href="/allocate.html">
+                    Allocate Seats
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 12h13m-5-5 5 5-5 5"></path>
+                    </svg>
+                </a>
+                <a class="button secondary" href="/find-seat.html">Find My Seat</a>
+            </div>
             <p id="global-message" class="message" aria-live="polite"></p>
         </div>
-        <div class="hero-illustration" aria-label="Illustration of seats arranged in rows">
-            <div class="demo-benches" aria-hidden="true">
-                <div class="demo-bench"><span>CSE</span><span>ECE</span><span>ME</span></div>
-                <div class="demo-bench"><span>ECE</span><span>ME</span><span>CSE</span></div>
-                <div class="demo-bench"><span>ME</span><span>CSE</span><span>ECE</span></div>
-                <div class="demo-bench"><span>CSE</span><span>ECE</span><span>ME</span></div>
+        <div class="home-hero-art">
+            <img src="/images/exam-hall.svg" width="480" height="480"
+                 alt="Students writing an exam in a hall" decoding="async" fetchpriority="high">
+            <div class="floating-count floating-count-students">
+                <span class="floating-count-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20"></path>
+                        <circle cx="10" cy="7.5" r="3.5"></circle>
+                        <path d="M16 4.5a3.5 3.5 0 0 1 0 6.8M17 15h1.5a3.5 3.5 0 0 1 3.5 3.5V20"></path>
+                    </svg>
+                </span>
+                <span><strong id="hero-student-count" data-dashboard-count="students">—</strong><small>Students</small></span>
+            </div>
+            <div class="floating-count floating-count-halls">
+                <span class="floating-count-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M3 20h18M5 20V5l7-2 7 2v15M9 8h2m2 0h2m-6 4h2m2 0h2m-4 8v-4h3v4"></path>
+                    </svg>
+                </span>
+                <span><strong id="hero-hall-count" data-dashboard-count="halls">—</strong><small>Halls</small></span>
             </div>
         </div>
     </section>
 
-    <section aria-labelledby="summary-heading">
-        <h2 id="summary-heading">Your exam data</h2>
+    <section class="home-summary" aria-labelledby="summary-heading">
+        <div class="section-title-row">
+            <div>
+                <p class="eyebrow">At a glance</p>
+                <h2 id="summary-heading">Your exam data</h2>
+            </div>
+        </div>
         <div class="stats-grid">
-            <article class="card stat-card"><strong id="student-count" class="stat-number">—</strong><span class="stat-label">Students</span></article>
-            <article class="card stat-card"><strong id="hall-count" class="stat-number">—</strong><span class="stat-label">Halls</span></article>
-            <article class="card stat-card"><strong id="invigilator-count" class="stat-number">—</strong><span class="stat-label">Invigilators</span></article>
-            <article class="card stat-card"><strong id="exam-count" class="stat-number">—</strong><span class="stat-label">Exams</span></article>
+            <article class="card stat-card stat-students">
+                <span class="stat-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20"></path><circle cx="10" cy="7.5" r="3.5"></circle><path d="M16 4.5a3.5 3.5 0 0 1 0 6.8M17 15h1.5a3.5 3.5 0 0 1 3.5 3.5V20"></path></svg>
+                </span>
+                <strong id="student-count" class="stat-number" data-dashboard-count="students">—</strong>
+                <span class="stat-label">Students</span>
+            </article>
+            <article class="card stat-card stat-halls">
+                <span class="stat-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M3 20h18M5 20V5l7-2 7 2v15M9 8h2m2 0h2m-6 4h2m2 0h2m-4 8v-4h3v4"></path></svg>
+                </span>
+                <strong id="hall-count" class="stat-number" data-dashboard-count="halls">—</strong>
+                <span class="stat-label">Halls</span>
+            </article>
+            <article class="card stat-card stat-invigilators">
+                <span class="stat-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M12 3 19 6v5c0 4.5-2.9 8-7 10-4.1-2-7-5.5-7-10V6l7-3Z"></path><path d="M9 11.5a3 3 0 1 1 6 0M8 17h8"></path></svg>
+                </span>
+                <strong id="invigilator-count" class="stat-number" data-dashboard-count="invigilators">—</strong>
+                <span class="stat-label">Invigilators</span>
+            </article>
+            <article class="card stat-card stat-exams">
+                <span class="stat-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2"></rect><path d="M8 3v4m8-4v4M4 10h16m-11 4h2m3 0h2m-7 3h2m3 0h2"></path></svg>
+                </span>
+                <strong id="exam-count" class="stat-number" data-dashboard-count="exams">—</strong>
+                <span class="stat-label">Exams</span>
+            </article>
         </div>
     </section>
 
-    <section aria-labelledby="steps-heading">
-        <h2 id="steps-heading">Using ExamEase</h2>
-        <div class="steps-grid">
-            <article class="card step-card">
+    <section class="home-steps" aria-labelledby="steps-heading">
+        <p class="eyebrow">A simple workflow</p>
+        <h2 id="steps-heading">From upload to exam day</h2>
+        <div class="steps-grid home-steps-grid">
+            <article class="step-card home-step">
                 <span class="step-number">01</span>
                 <h3>Upload Data</h3>
                 <p>Import student, hall, invigilator and exam lists from CSV files.</p>
             </article>
-            <article class="card step-card">
+            <article class="step-card home-step">
                 <span class="step-number">02</span>
                 <h3>Allocate Seats</h3>
                 <p>Arrange students by exam while following the spacing rules.</p>
             </article>
-            <article class="card step-card">
+            <article class="step-card home-step">
                 <span class="step-number">03</span>
                 <h3>Print Reports</h3>
                 <p>Review hall seating charts and attendance sheets.</p>
@@ -80,6 +138,15 @@
         </div>
     </section>
 </main>
-<footer class="site-footer">ExamEase · College exam planning portal</footer>
+<footer class="site-footer home-footer">
+    <div class="home-footer-inner">
+        <a class="footer-brand" href="/" aria-label="ExamEase home">ExamEase</a>
+        <p>College Exam Hall Allocation &amp; Invigilation</p>
+        <div class="footer-details">
+            <span>Department project</span>
+            <span>Student project team</span>
+        </div>
+    </div>
+</footer>
 </body>
 </html>

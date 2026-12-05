@@ -6,17 +6,21 @@
     <title>ExamEase | Upload data</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/style.css">
-    <script src="/common.js?v=20261205-2" defer></script>
-    <script src="/upload.js?v=20261205-2" defer></script>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css?v=20261205-6">
+    <script src="/common.js?v=20261205-3" defer></script>
+    <script src="/upload.js?v=20261205-3" defer></script>
 </head>
-<body data-admin-page="true">
+<body class="app-page upload-page" data-admin-page="true">
 <header class="site-header">
     <div class="navbar">
         <a class="brand" href="/"><span class="brand-mark">E</span>ExamEase</a>
-        <nav class="main-nav" aria-label="Main navigation">
-            <a href="/">Home</a><a href="/upload.html">Upload</a><a href="/allocate.html">Allocate</a>
+        <button id="nav-toggle" class="nav-toggle" type="button" aria-label="Open navigation"
+                aria-controls="main-navigation" aria-expanded="false">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <nav id="main-navigation" class="main-nav" aria-label="Main navigation">
+            <a href="/">Home</a><a href="/upload.html" aria-current="page">Upload</a><a href="/allocate.html">Allocate</a>
             <a href="/invigilation.html">Invigilation</a><a href="/reports.html">Reports</a>
             <a href="/find-seat.html">Find my seat</a>
         </nav>
@@ -27,47 +31,79 @@
     </div>
 </header>
 <main class="page-shell">
-    <div class="page-heading">
+    <header class="page-heading page-banner">
         <p class="eyebrow">Admin tools</p>
         <h1>Upload your data</h1>
         <p>Upload one CSV at a time. Each upload replaces that type of data and clears seat plans or duties that may no longer be valid. Separate multiple subject codes with semicolons.</p>
         <p class="muted">A new admin sign-in starts fresh. Successful uploads are backed up in this browser tab until it closes, so keep this tab open to restore them after a Render restart.</p>
-    </div>
-    <p id="upload-message" class="message" aria-live="polite"></p>
+    </header>
+    <p id="upload-message" class="message upload-summary-message" aria-live="polite"></p>
     <section class="upload-grid" aria-label="CSV uploads">
         <form class="card card-pad upload-card" data-type="students">
-            <h2>Students</h2>
+            <div class="upload-card-heading">
+                <span class="upload-type-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 20H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h10l6 6v8a2 2 0 0 1-2 2h-3M15 4v6h6M8 14h4M8 17h4M16 16l2-2 2 2M18 14v6"/></svg></span>
+                <h2>Students</h2>
+            </div>
             <p class="muted">Required columns: USN, name, branch and subject codes.</p>
             <code class="sample-format">usn,name,branch,subjectCodes<br>CS001,Asha Rao,CSE,CS101;MA101</code>
-            <label for="students-file">Student CSV file</label>
-            <input id="students-file" name="file" type="file" accept=".csv,text/csv" required>
+            <div class="file-picker" data-dropzone>
+                <input id="students-file" class="file-input" name="file" type="file" accept=".csv,text/csv" required>
+                <label class="file-dropzone" for="students-file">
+                    <span class="dropzone-copy">Drop your CSV here, or <strong>browse files</strong></span>
+                    <span class="file-name" data-file-name>No file selected</span>
+                </label>
+            </div>
             <button type="submit">Upload students</button>
             <p class="message upload-status" aria-live="polite"></p>
         </form>
         <form class="card card-pad upload-card" data-type="halls">
-            <h2>Halls</h2>
+            <div class="upload-card-heading">
+                <span class="upload-type-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 20V8l7-4 7 4v12M8 11h2M14 11h2M8 15h2M14 15h2"/></svg></span>
+                <h2>Halls</h2>
+            </div>
             <p class="muted">Benches and seats per bench must both be positive numbers.</p>
             <code class="sample-format">hallId,benches,seatsPerBench,available<br>HALL-A,12,2,true</code>
-            <label for="halls-file">Hall CSV file</label>
-            <input id="halls-file" name="file" type="file" accept=".csv,text/csv" required>
+            <div class="file-picker" data-dropzone>
+                <input id="halls-file" class="file-input" name="file" type="file" accept=".csv,text/csv" required>
+                <label class="file-dropzone" for="halls-file">
+                    <span class="dropzone-copy">Drop your CSV here, or <strong>browse files</strong></span>
+                    <span class="file-name" data-file-name>No file selected</span>
+                </label>
+            </div>
             <button type="submit">Upload halls</button>
             <p class="message upload-status" aria-live="polite"></p>
         </form>
         <form class="card card-pad upload-card" data-type="invigilators">
-            <h2>Invigilators</h2>
+            <div class="upload-card-heading">
+                <span class="upload-type-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M16 5a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 5v1"/></svg></span>
+                <h2>Invigilators</h2>
+            </div>
             <p class="muted">Subject codes are used to prevent assigning staff to their own subject.</p>
             <code class="sample-format">id,name,department,subjectCodes<br>INV001,Sam Lee,ADMIN,CS101;EC101</code>
-            <label for="invigilators-file">Invigilator CSV file</label>
-            <input id="invigilators-file" name="file" type="file" accept=".csv,text/csv" required>
+            <div class="file-picker" data-dropzone>
+                <input id="invigilators-file" class="file-input" name="file" type="file" accept=".csv,text/csv" required>
+                <label class="file-dropzone" for="invigilators-file">
+                    <span class="dropzone-copy">Drop your CSV here, or <strong>browse files</strong></span>
+                    <span class="file-name" data-file-name>No file selected</span>
+                </label>
+            </div>
             <button type="submit">Upload invigilators</button>
             <p class="message upload-status" aria-live="polite"></p>
         </form>
         <form class="card card-pad upload-card" data-type="exams">
-            <h2>Exams</h2>
+            <div class="upload-card-heading">
+                <span class="upload-type-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 14h3M8 17h6"/></svg></span>
+                <h2>Exams</h2>
+            </div>
             <p class="muted">Dates use YYYY-MM-DD. Session names should match across related exams.</p>
             <code class="sample-format">examId,subjectCode,branch,date,session<br>EX-CSE,CS101,CSE,2026-12-10,Morning</code>
-            <label for="exams-file">Exam CSV file</label>
-            <input id="exams-file" name="file" type="file" accept=".csv,text/csv" required>
+            <div class="file-picker" data-dropzone>
+                <input id="exams-file" class="file-input" name="file" type="file" accept=".csv,text/csv" required>
+                <label class="file-dropzone" for="exams-file">
+                    <span class="dropzone-copy">Drop your CSV here, or <strong>browse files</strong></span>
+                    <span class="file-name" data-file-name>No file selected</span>
+                </label>
+            </div>
             <button type="submit">Upload exams</button>
             <p class="message upload-status" aria-live="polite"></p>
         </form>

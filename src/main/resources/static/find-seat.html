@@ -6,19 +6,23 @@
     <title>ExamEase | Find my seat</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/style.css">
-    <script src="/common.js?v=20261205-2" defer></script>
-    <script src="/find-seat.js" defer></script>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css?v=20261205-6">
+    <script src="/common.js?v=20261205-3" defer></script>
+    <script src="/find-seat.js?v=20261205-3" defer></script>
 </head>
-<body>
+<body class="app-page find-seat-page">
 <header class="site-header">
     <div class="navbar">
         <a class="brand" href="/"><span class="brand-mark">E</span>ExamEase</a>
-        <nav class="main-nav" aria-label="Main navigation">
+        <button id="nav-toggle" class="nav-toggle" type="button" aria-label="Open navigation"
+                aria-controls="main-navigation" aria-expanded="false">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <nav id="main-navigation" class="main-nav" aria-label="Main navigation">
             <a href="/">Home</a><a href="/upload.html">Upload</a><a href="/allocate.html">Allocate</a>
             <a href="/invigilation.html">Invigilation</a><a href="/reports.html">Reports</a>
-            <a href="/find-seat.html">Find my seat</a>
+            <a href="/find-seat.html" aria-current="page">Find my seat</a>
         </nav>
         <div class="nav-account"><span id="auth-status" aria-live="polite">Checking…</span>
             <a id="login-link" href="/login.html">Admin login</a>
@@ -26,21 +30,32 @@
         </div>
     </div>
 </header>
-<main class="page-shell">
-    <div class="page-heading">
+<main class="page-shell find-seat-shell">
+    <header class="page-heading page-banner">
         <p class="eyebrow">Student lookup</p>
         <h1>Find my seat</h1>
         <p>Enter your USN to look up your assigned exam hall, bench and seat.</p>
-    </div>
-    <form id="lookup-form" class="card card-pad login-card">
-        <div class="field">
-            <label for="student-usn">University seat number (USN)</label>
-            <input id="student-usn" name="usn" type="text" autocomplete="off" required>
+    </header>
+    <form id="lookup-form" class="card seat-search-card">
+        <div class="seat-search-copy">
+            <span class="search-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></span>
+            <div>
+                <h2>Search your seat assignment</h2>
+                <p class="muted">Use the same USN that appears in your student record.</p>
+            </div>
         </div>
-        <button class="form-submit" type="submit">Find my seat</button>
+        <div class="seat-search-row">
+            <div class="field">
+                <label for="student-usn">University seat number (USN)</label>
+                <input id="student-usn" name="usn" type="text" autocomplete="off" placeholder="For example, CS001" required>
+            </div>
+            <button class="form-submit" type="submit">Find my seat</button>
+        </div>
         <p id="lookup-message" class="message" aria-live="polite"></p>
-        <div id="seat-results" class="seat-result"></div>
     </form>
+    <section id="seat-results" class="seat-results" aria-live="polite" aria-label="Seat lookup results">
+        <p class="empty-state">Your seat assignment will appear here.</p>
+    </section>
 </main>
 <footer class="site-footer">ExamEase · Student seat lookup</footer>
 </body>
