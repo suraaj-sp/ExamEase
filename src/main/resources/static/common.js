@@ -1,6 +1,9 @@
 (() => {
     const adminPaths = ["/upload.html", "/allocate.html", "/invigilation.html", "/reports.html"];
     const allowedNextPaths = [...adminPaths, "/"];
+    const csvTypes = ["students", "halls", "invigilators", "exams"];
+    const backupPrefix = "examease.csv.";
+    const restoreFlag = "examease.restore-needed";
 
     async function request(url, options = {}) {
         const response = await fetch(url, {
@@ -37,6 +40,83 @@
             element.className = className;
         }
         return element;
+    }
+
+    function sessionStore() {
+        try {
+            return window.sessionStorage;
+        } catch (error) {
+            if (error instanceof DOMException && error.name === "SecurityError") {
+                return null;
+            }
+            throw error;
+        }
+    }
+
+    function readCsvBackups(storage) {
+        return csvTypes
+            .map(type => ({ type, csv: storage.getItem(`${backupPrefix}${type}`) }))
+            .filter(backup => backup.csv !== null);
+    }
+
+    function showRestoreMessage(message, kind) {
+        const messageElement = document.querySelector(".message");
+        if (messageElement) {
+            showMessage(messageElement, message, kind);
+        }
+    }
+
+    async function restoreSessionBackups(authenticated) {
+        const storage = sessionStore();
+        if (!storage) {
+            return;
+        }
+
+        const backups = readCsvBackups(storage);
+        if (backups.length === 0) {
+            return;
+        }
+
+        const counts = await request("/api/public/dashboard");
+        const serverIsEmpty = Object.values(counts).every(count => count === 0);
+        const restorationRequired = storage.getItem(restoreFlag) === "true" || serverIsEmpty;
+        if (!restorationRequired) {
+            return;
+        }
+
+        storage.setItem(restoreFlag, "true");
+        if (!authenticated) {
+            showRestoreMessage(
+                "Render cleared its temporary data. Sign in to restore CSV backups from this browser tab.",
+                "warning");
+            return;
+        }
+
+        showRestoreMessage("Restoring CSV backups from this browser tab…", "warning");
+        const restoredCounts = {};
+        for (const backup of backups) {
+            const formData = new FormData();
+            formData.append(
+                "file",
+                new Blob([backup.csv], { type: "text/csv" }),
+                `${backup.type}.csv`);
+            const result = await request(`/api/admin/upload/${backup.type}`, {
+                method: "POST",
+                body: formData
+            });
+            restoredCounts[backup.type] = result.count;
+        }
+
+        const currentCounts = await request("/api/public/dashboard");
+        for (const [type, count] of Object.entries(restoredCounts)) {
+            if (currentCounts[type] !== count) {
+                throw new Error(`The restored ${type} count did not match the uploaded CSV.`);
+            }
+        }
+        storage.removeItem(restoreFlag);
+        showRestoreMessage(
+            "CSV data was restored from this browser tab's session backup.",
+            "success");
     }
 
     async function initializeNavigation() {
@@ -78,6 +158,11 @@
             const returnPath = window.location.pathname + window.location.search;
             window.location.replace(`/login.html?next=${encodeURIComponent(returnPath)}`);
         }
+        try {
+            await restoreSessionBackups(authenticated);
+        } catch (error) {
+            showRestoreMessage(`Could not restore the browser-session CSV backup: ${error.message}`, "error");
+        }
         return authenticated;
     }
 
@@ -86,6 +171,22 @@
         request,
         showMessage,
         makeElement,
+        saveCsvBackup(type, csv) {
+            const storage = sessionStore();
+            if (!storage || !csvTypes.includes(type)) {
+                return false;
+            }
+            try {
+                storage.setItem(`${backupPrefix}${type}`, csv);
+                return true;
+            } catch (error) {
+                if (error instanceof DOMException
+                        && (error.name === "QuotaExceededError" || error.name === "SecurityError")) {
+                    return false;
+                }
+                throw error;
+            }
+        },
         ready,
         isAllowedNext(path) {
             return allowedNextPaths.includes(path);

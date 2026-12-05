@@ -21,6 +21,8 @@ Open [http://localhost:8080](http://localhost:8080). Sign in through **Admin log
 
 Uploaded data is stored in `./data` by default. Change the directory with `DATA_DIR`. Every upload replaces the uploaded data type; replacing students, halls, or exams clears seat and duty assignments. Replacing invigilators clears duties.
 
+After a successful upload, the browser keeps a copy of that CSV in the current tab's `sessionStorage` until the tab closes. If Render's temporary filesystem resets while the tab session is still open, sign in again and ExamEase restores the backed-up CSVs. This is a convenience for demos, not durable storage; it is tab-specific and should not be used on shared devices with real student data.
+
 ## Sample data
 
 The made-up dataset in [`sample-data/`](./sample-data/) contains 60 students across three branches, four halls with 96 total seats, seven invigilators, and three exams scheduled for `2026-12-10` in the Morning session. The remaining three halls can still hold the sample class if one hall is marked unavailable.
