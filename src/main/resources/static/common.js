@@ -54,6 +54,64 @@
         });
     }
 
+    function initializeTabCursor() {
+        const navigation = document.querySelector("#main-navigation");
+        if (!navigation) {
+            return;
+        }
+
+        const links = Array.from(navigation.querySelectorAll("a"));
+        if (links.length === 0) {
+            return;
+        }
+
+        const cursor = document.createElement("span");
+        cursor.className = "nav-cursor";
+        cursor.setAttribute("aria-hidden", "true");
+        navigation.prepend(cursor);
+
+        let activeLink = navigation.querySelector('a[aria-current="page"]') || links[0];
+        let firstPosition = true;
+
+        function moveCursor(link, animate = true) {
+            if (!link || window.matchMedia("(max-width: 760px)").matches) {
+                cursor.classList.remove("is-visible");
+                return;
+            }
+
+            const navigationRect = navigation.getBoundingClientRect();
+            const linkRect = link.getBoundingClientRect();
+            cursor.style.width = `${linkRect.width}px`;
+            cursor.style.height = `${linkRect.height}px`;
+            cursor.style.transform = `translate(${linkRect.left - navigationRect.left}px, ${linkRect.top - navigationRect.top}px)`;
+            cursor.classList.toggle("is-instant", !animate || firstPosition);
+            cursor.classList.add("is-visible");
+            if (firstPosition) {
+                requestAnimationFrame(() => cursor.classList.remove("is-instant"));
+                firstPosition = false;
+            }
+        }
+
+        links.forEach(link => {
+            link.addEventListener("mouseenter", () => moveCursor(link));
+            link.addEventListener("focus", () => moveCursor(link));
+            link.addEventListener("click", () => {
+                activeLink = link;
+                moveCursor(link);
+            });
+        });
+
+        navigation.addEventListener("mouseleave", () => moveCursor(activeLink));
+        navigation.addEventListener("focusout", event => {
+            if (!navigation.contains(event.relatedTarget)) {
+                moveCursor(activeLink);
+            }
+        });
+        window.addEventListener("resize", () => moveCursor(activeLink, false));
+
+        requestAnimationFrame(() => moveCursor(activeLink));
+    }
+
     function makeElement(tagName, text, className = "") {
         const element = document.createElement(tagName);
         if (text !== undefined && text !== null) {
@@ -190,6 +248,7 @@
     }
 
     initializeMobileNavigation();
+    initializeTabCursor();
     const ready = initializeNavigation();
     window.examEase = Object.freeze({
         request,

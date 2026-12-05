@@ -138,14 +138,11 @@ p {
 
 .brand-mark {
     display: inline-grid;
-    width: 1.9rem;
-    height: 1.9rem;
+    width: 2.8rem;
+    height: 2.8rem;
     margin-right: 0.35rem;
-    place-items: center;
-    border-radius: 0.6rem;
-    background: var(--highlight-yellow);
-    color: var(--heading);
-    font-size: 1rem;
+    object-fit: contain;
+    border-radius: 50%;
     vertical-align: 0.1rem;
 }
 
@@ -154,6 +151,40 @@ p {
     display: flex;
     align-items: center;
     gap: 1rem;
+}
+
+.main-nav {
+    position: relative;
+}
+
+.nav-cursor {
+    position: absolute;
+    z-index: 0;
+    top: 0;
+    left: 0;
+    border-radius: 999px;
+    background: #F0EBFC;
+    box-shadow: 0 0.35rem 1.1rem rgb(106 69 209 / 8%);
+    opacity: 0;
+    pointer-events: none;
+    transition:
+        transform 280ms cubic-bezier(.22, 1, .36, 1),
+        width 280ms cubic-bezier(.22, 1, .36, 1),
+        height 280ms cubic-bezier(.22, 1, .36, 1),
+        opacity 120ms ease;
+}
+
+.nav-cursor.is-instant {
+    transition: none;
+}
+
+.nav-cursor.is-visible {
+    opacity: 1;
+}
+
+.main-nav a {
+    position: relative;
+    z-index: 1;
 }
 
 .main-nav a,
@@ -764,10 +795,10 @@ th {
 }
 
 .home-page .brand-mark {
-    width: 2rem;
-    height: 2rem;
-    border-radius: 0.7rem;
-    background: var(--yellow);
+    width: 2.8rem;
+    height: 2.8rem;
+    border-radius: 50%;
+    object-fit: contain;
 }
 
 .home-page .navbar {
@@ -788,7 +819,6 @@ th {
 
 .home-page .main-nav a:hover,
 .home-page .main-nav a[aria-current="page"] {
-    background: #F2EEFC;
     color: var(--purple);
     text-decoration: none;
 }
@@ -1475,15 +1505,10 @@ select:focus-visible {
 
 .brand-mark {
     display: inline-grid;
-    width: 2.15rem;
-    height: 2.15rem;
-    place-items: center;
-    border-radius: 0.7rem;
-    background: var(--purple);
-    color: #fff;
-    font-family: var(--font-heading);
-    font-size: 1.1rem;
-    font-weight: 800;
+    width: 2.8rem;
+    height: 2.8rem;
+    object-fit: contain;
+    border-radius: 50%;
 }
 
 .main-nav {
@@ -1506,13 +1531,11 @@ select:focus-visible {
 
 .main-nav a:hover,
 .nav-account a:hover {
-    background: #F6F3FE;
     color: var(--indigo);
 }
 
 .main-nav a[aria-current="page"],
 .nav-account a[aria-current="page"] {
-    background: #F0EBFC;
     color: var(--purple);
 }
 
