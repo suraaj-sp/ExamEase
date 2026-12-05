@@ -74,7 +74,8 @@
         let firstPosition = true;
 
         function moveCursor(link, animate = true) {
-            if (!link || window.matchMedia("(max-width: 760px)").matches) {
+            const mobile = window.matchMedia("(max-width: 760px)").matches;
+            if (!link || (mobile && !navigation.classList.contains("is-open"))) {
                 cursor.classList.remove("is-visible");
                 return;
             }
@@ -107,6 +108,16 @@
                 moveCursor(activeLink);
             }
         });
+        const toggle = document.querySelector("#nav-toggle");
+        if (toggle) {
+            toggle.addEventListener("click", () => {
+                if (toggle.getAttribute("aria-expanded") === "true") {
+                    requestAnimationFrame(() => moveCursor(activeLink, false));
+                } else {
+                    cursor.classList.remove("is-visible");
+                }
+            });
+        }
         window.addEventListener("resize", () => moveCursor(activeLink, false));
 
         requestAnimationFrame(() => moveCursor(activeLink));
