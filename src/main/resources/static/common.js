@@ -187,6 +187,11 @@
                 throw error;
             }
         },
+        hasAllCsvBackups() {
+            const storage = sessionStore();
+            return storage !== null
+                && csvTypes.every(type => storage.getItem(`${backupPrefix}${type}`) !== null);
+        },
         ready,
         isAllowedNext(path) {
             return allowedNextPaths.includes(path);
