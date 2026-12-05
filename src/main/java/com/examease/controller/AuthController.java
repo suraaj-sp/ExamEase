@@ -1,6 +1,7 @@
 package com.examease.controller;
 
 import com.examease.exception.UnauthorizedException;
+import com.examease.repository.Repository;
 import com.examease.service.AdminAuthService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
@@ -16,15 +17,18 @@ public class AuthController {
     private static final String ADMIN_SESSION_KEY = "EXAMEASE_ADMIN";
 
     private final AdminAuthService authService;
+    private final Repository repository;
 
-    public AuthController(AdminAuthService authService) {
+    public AuthController(AdminAuthService authService, Repository repository) {
         this.authService = authService;
+        this.repository = repository;
     }
 
     @PostMapping("/login")
     public MessageResponse login(
             @RequestBody LoginRequest request, HttpServletRequest servletRequest) {
         authService.verifyPassword(request.password());
+        repository.clearAllData();
         HttpSession session = servletRequest.getSession(true);
         servletRequest.changeSessionId();
         session.setAttribute(ADMIN_SESSION_KEY, true);

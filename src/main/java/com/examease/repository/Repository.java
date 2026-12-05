@@ -42,4 +42,6 @@ public interface Repository {
     void replaceDutyAssignments(LocalDate date, String session, List<DutyAssignment> assignments);
 
     void clearDutyAssignments();
+
+    void clearAllData();
 }

@@ -182,6 +182,16 @@ public class CsvRepository implements Repository {
         write("duties.csv", DUTY_HEADERS, List.of());
     }
 
+    @Override
+    public synchronized void clearAllData() {
+        saveStudents(List.of());
+        saveHalls(List.of());
+        saveInvigilators(List.of());
+        saveExams(List.of());
+        clearSeatAssignments();
+        clearDutyAssignments();
+    }
+
     private List<Map<String, String>> read(String filename, List<String> headers) {
         Path file = dataDirectory.resolve(filename);
         if (!Files.exists(file)) {
